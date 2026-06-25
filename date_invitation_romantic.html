@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوت به قهوه ☕❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Vazirmatn,sans-serif;background:linear-gradient(135deg,#120000,#2b0000,#4d0015);color:#fff;overflow:hidden}
+.screen{display:none;height:100vh;justify-content:center;align-items:center;flex-direction:column;padding:20px;text-align:center}
+.active{display:flex}
+.card{background:rgba(255,255,255,.08);padding:25px;border-radius:24px;backdrop-filter:blur(8px);max-width:700px}
+button,.option{padding:12px 20px;border:none;border-radius:14px;margin:8px;cursor:pointer}
+.yes{background:#d4af37}
+.no{background:#700}
+.option{display:block;background:#5a0018;color:white}
+.hearts{position:fixed;inset:0;pointer-events:none}
+.heart{position:absolute;animation:float 10s linear infinite}
+@keyframes float{from{transform:translateY(100vh)}to{transform:translateY(-120px)}}
+input[type=range]{width:80%}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<section class="screen active" id="s1">
+<div class="card">
+<h1>🌹 بانوی زیبا، دعوت بنده را برای صرف قهوه قبول می‌کنی؟</h1>
+<button class="yes" onclick="next('s2')">بله ❤️</button>
+<button class="no" id="noBtn">نه 😶</button>
+</div>
+</section>
+
+<section class="screen" id="s2">
+<div class="card">
+<h2>📅 تاریخ دیدار را انتخاب کنید</h2>
+<input type="date" id="date">
+<br><button onclick="next('s3')">ادامه</button>
+</div>
+</section>
+
+<section class="screen" id="s3">
+<div class="card">
+<h2>☕ مکان مورد نظر</h2>
+<button class="option" onclick="pickCafe(this)">📚 شهر کتاب</button>
+<button class="option" onclick="pickCafe(this)">🍓 کافه توت فرنگی</button>
+<button class="option" onclick="pickCafe(this)">🌸 کافه صورتی</button>
+<button class="option" onclick="pickCafe(this)">🏝️ باماهاس</button>
+<button class="option" onclick="pickCafe(this)">☕ امیر کافه</button>
+</div>
+</section>
+
+<section class="screen" id="s4">
+<div class="card">
+<h2>🥰 میزان اشتیاق شما؟</h2>
+<input type="range" min="1" max="100" value="50" id="eager">
+<p id="eagerText">خیلی خوبه 💞</p>
+<button onclick="finish()">تایید نهایی</button>
+</div>
+</section>
+
+<section class="screen" id="s5">
+<div class="card">
+<h1>💞 ممنونم از اینکه دعوت ما را با کمال میل پذیرفتین بانو 💞</h1>
+<p id="summary"></p>
+
+<form action="https://formspree.io/f/xqevpayl" method="POST">
+<input type="hidden" name="date" id="fdate">
+<input type="hidden" name="cafe" id="fcafe">
+<input type="hidden" name="eagerness" id="feager">
+<button type="submit">💌 ارسال پاسخ</button>
+</form>
+
+<p>⏳ شمارش معکوس تا دیدار آغاز شد...</p>
+</div>
+</section>
+
+<script>
+let cafe='';
+const noTexts=['مطمئنی؟ 🥺','یه بار فکر کن 😔','دارم میرم 😭','گیرم ننداز 😂'];
+let i=0;
+const noBtn=document.getElementById('noBtn');
+noBtn.addEventListener('mouseover',()=>{
+noBtn.style.position='absolute';
+noBtn.style.left=Math.random()*80+'vw';
+noBtn.style.top=Math.random()*80+'vh';
+noBtn.innerText=noTexts[i++%noTexts.length];
+});
+
+function next(id){
+document.querySelector('.active').classList.remove('active');
+document.getElementById(id).classList.add('active');
+}
+
+const start=new Date('2026-06-25');
+const end=new Date('2026-07-31');
+document.getElementById('date').min=start.toISOString().split('T')[0];
+document.getElementById('date').max=end.toISOString().split('T')[0];
+
+function pickCafe(btn){cafe=btn.innerText;next('s4');}
+
+document.getElementById('eager').oninput=e=>{
+let v=e.target.value;
+document.getElementById('eagerText').innerText=
+v<25?'قابل قبول 🙂':v<50?'خوبه 😊':v<75?'خیلی خوبه 🥰':'وااای 😳❤️';
+}
+
+function finish(){
+document.getElementById('summary').innerText=
+'تاریخ: '+document.getElementById('date').value+' | مکان: '+cafe;
+document.getElementById('fdate').value=document.getElementById('date').value;
+document.getElementById('fcafe').value=cafe;
+document.getElementById('feager').value=document.getElementById('eager').value;
+next('s5');
+}
+
+for(let j=0;j<40;j++){
+let h=document.createElement('div');
+h.className='heart';
+h.innerHTML='❤️';
+h.style.left=Math.random()*100+'vw';
+h.style.animationDuration=(6+Math.random()*8)+'s';
+document.getElementById('hearts').appendChild(h);
+}
+</script>
+</body>
+</html>
